@@ -1,0 +1,32 @@
+[project]
+name = "gitlab-monitor"
+version = "0.1.0"
+description = "Generate daily summaries for GitLab projects"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0",
+    "python-gitlab>=4.0.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+gitlab-monitor = "gitlab_monitor.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
