@@ -1,0 +1,16 @@
+services:
+  gitlab-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile.cron
+    container_name: gitlab-monitor
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - cache:/root/.cache/gitlab-monitor
+    environment:
+      - TZ=Asia/Shanghai
+
+volumes:
+  cache:
