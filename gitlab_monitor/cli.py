@@ -13,7 +13,7 @@ load_dotenv()
 
 from .cache import load_from_cache, save_to_cache
 from .client import create_client
-from .fetchers import fetch_commits, fetch_merge_requests, fetch_new_projects
+from .fetchers import fetch_merge_requests, fetch_new_projects
 from .slack import send_to_slack
 from .summary import DailySummary, generate_markdown, print_summary
 
@@ -132,9 +132,6 @@ Examples:
 
             console.print(f"[dim]Fetching activities for {start.strftime('%Y-%m-%d')}...[/dim]")
 
-            console.print("[dim]  Fetching commits...[/dim]")
-            commits = fetch_commits(gl, args.project_ids, start, end)
-
             console.print("[dim]  Fetching merge requests...[/dim]")
             merge_requests = fetch_merge_requests(gl, args.project_ids, start, end)
 
@@ -143,7 +140,7 @@ Examples:
 
             summary = DailySummary(
                 date=start,
-                commits=commits,
+                commits=[],
                 merge_requests=merge_requests,
                 new_projects=new_projects,
             )
