@@ -32,8 +32,9 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends cron && \
     rm -rf /var/lib/apt/lists/*
 
-# Copy the virtual environment from builder
+# Copy the virtual environment and source code from builder
 COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder /app/gitlab_monitor /app/gitlab_monitor
 
 # Copy entrypoint script
 COPY entrypoint.sh /app/entrypoint.sh
